@@ -8,7 +8,7 @@ A fast, multithreaded Python web scraper designed to download all free Japanese 
 
 ## 📥 Direct Download
 Don't want to run the code? You can download the entire sorted collection of books (446 MB) directly here:
-**[👉 Download books.zip (Direct Raw Link)](https://github.com/sarveshhiwase/tadoku-free/raw/master/books.zip)**
+**[👉 Download books.zip (Direct Raw Link)](https://github.com/maitodesu/tadoku-free/raw/master/books.zip)**
 
 ---
 

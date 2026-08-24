@@ -1,9 +1,9 @@
+import concurrent.futures
 import os
-import re
+from urllib.parse import urljoin
+
 import requests
 from bs4 import BeautifulSoup
-from urllib.parse import urljoin
-import concurrent.futures
 
 # Configuration
 BASE_URL = "https://tadoku.org/japanese/en/free-books-en/"
@@ -60,13 +60,20 @@ def process_book_page(page_url):
 
         # 4. Find the PDF div and download link
         pdf_div = page_soup.find('div', class_='bd-lookinside-pdf')
+        pdf_div = page_soup.find('div', class_='bd-lookinside-pdf')
         if pdf_div:
-            pdf_link_tag = pdf_div.find('a', href=True)
-            if pdf_link_tag:
-                pdf_url = urljoin(page_url, pdf_link_tag['href'])
-                download_pdf(pdf_url, level_text)
+            # Get all 'a' tags with an href
+            pdf_link_tags = pdf_div.find_all('a', href=True)
+
+            # Always check the length first so your scraper doesn't crash
+            # if a page happens to have only 1 link
+            if len(pdf_link_tags) >= 2:
+                # Grab the second link (index 1)
+                pdf_link_tag = pdf_link_tags[1]
+                pdf_url = pdf_link_tag['href']
+                print(f"Got the second link: {pdf_url}")
             else:
-                print(f"[-] No link found inside 'bd-lookinside-pdf' for {page_url}")
+                print("Not enough links found in this div.")
         else:
             pass # Skipping silently if no PDF is available for this specific book
 

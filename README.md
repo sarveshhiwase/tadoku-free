@@ -17,7 +17,6 @@ Don't want to run the code? You can download the entire sorted collection of boo
 * **Smart Categorization:** Automatically creates and organizes books into difficulty-level folders (e.g., Level S, Level 0, Level 1).
 * **Native Japanese Titles:** Safely strips illegal file characters while preserving the original Kanji and Kana filenames.
 * **Duplicate Prevention:** Skips existing files and safely handles duplicate URLs on the host site.
-* **Integrity Checking:** Includes a PowerShell utility to verify downloaded files using MD5 hashes.
 
 ## Repository Contents
 * `scraper.py`: The multithreaded Python web scraper.

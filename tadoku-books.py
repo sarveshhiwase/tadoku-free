@@ -71,7 +71,8 @@ def process_book_page(page_url):
                 # Grab the second link (index 1)
                 pdf_link_tag = pdf_link_tags[1]
                 pdf_url = pdf_link_tag['href']
-                print(f"Got the second link: {pdf_url}")
+                print(f"Got the second link: {pdf_url} now downloading  it")
+                download_pdf(pdf_url, level_text)
             else:
                 print("Not enough links found in this div.")
         else:
